@@ -1,0 +1,180 @@
+#<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  text-align: center;
+  background: linear-gradient(to right, #ff758c, #ff7eb3);
+  color: white;
+  overflow: hidden;
+}
+
+/* mobile fix */
+.container { margin-top: 60px; padding: 10px; }
+
+button {
+  padding: 12px 20px;
+  margin: 10px;
+  font-size: 16px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+}
+
+#yes { background: #00ff88; }
+#no { background: red; position: absolute; }
+
+.hidden { display: none; }
+
+/* images */
+img {
+  width: 90%;
+  max-width: 300px;
+  border-radius: 15px;
+  box-shadow: 0 0 20px pink;
+}
+
+/* heart animation */
+.heart {
+  font-size: 50px;
+  animation: beat 1s infinite;
+}
+
+@keyframes beat {
+  50% { transform: scale(1.5); }
+}
+
+/* floating hearts */
+.heart-float {
+  position: absolute;
+  color: pink;
+  animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity:1;}
+  100% { transform: translateY(-800px); opacity:0;}
+}
+
+/* typing effect */
+#loveText {
+  font-size: 18px;
+  margin-top: 20px;
+  min-height: 60px;
+}
+
+/* cracked heart */
+.crack {
+  font-size: 60px;
+  animation: crack 1s forwards;
+}
+
+@keyframes crack {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3) rotate(10deg); }
+  100% { transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MUSIC -->
+<audio id="music" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<button onclick="playMusic()">🎵 Play Music</button>
+
+<div class="container" id="main">
+  <h1>Do You Love Me? ❤️</h1>
+  <button id="yes">Yes 💖</button>
+  <button id="no">No 💔</button>
+</div>
+
+<div class="container hidden" id="result">
+  <div class="crack">💔➡️❤️</div>
+  <h1>I knew it 😘</h1>
+  <h2>I love you sooo much ❤️</h2>
+  <p>Sending you a virtual hug 🤗</p>
+
+  <div id="loveText"></div>
+
+  <button onclick="showGallery()">See inside my heart 💘</button>
+</div>
+
+<div class="container hidden" id="gallery">
+  <h2>My Heart is Full of You 💞</h2>
+  <img id="slide" src="img1.jpg">
+</div>
+
+<script>
+// 🎵 music
+function playMusic() {
+  document.getElementById("music").play();
+}
+
+// No button bhagega 😂
+const noBtn = document.getElementById("no");
+noBtn.addEventListener("mouseover", () => {
+  noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+  noBtn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+});
+
+// YES click
+document.getElementById("yes").onclick = () => {
+  document.getElementById("main").classList.add("hidden");
+  document.getElementById("result").classList.remove("hidden");
+
+  typeText();
+  setInterval(createHeart, 300);
+  playMusic();
+};
+
+// 💌 typing text (EDIT NAMES HERE 👇)
+const message = "Dear Love ❤️, Tum meri life ka sabse beautiful part ho 💖 Main tumhe bahut zyada pyaar karta hu 😘 Hamesha mere saath rehna 💕";
+
+let index = 0;
+
+function typeText() {
+  if (index < message.length) {
+    document.getElementById("loveText").innerHTML += message.charAt(index);
+    index++;
+    setTimeout(typeText, 40);
+  }
+}
+
+// gallery
+function showGallery() {
+  document.getElementById("result").classList.add("hidden");
+  document.getElementById("gallery").classList.remove("hidden");
+}
+
+// slideshow (your photos)
+let images = ["img1.jpg", "img2.jpg", "img3.jpg", "img4.jpg"];
+let i = 0;
+
+setInterval(() => {
+  i = (i + 1) % images.length;
+  document.getElementById("slide").src = images[i];
+}, 2000);
+
+// floating hearts
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart-float";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 20 + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}
+</script>
+
+</body>
+</html>
